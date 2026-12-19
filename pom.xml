@@ -19,6 +19,7 @@
     <testng.version>7.10.2</testng.version>
     <playwright.version>1.49.0</playwright.version>
     <rest-assured.version>5.5.0</rest-assured.version>
+    <lombok.version>1.18.42</lombok.version>
     <jackson.version>2.18.2</jackson.version>
     <maven-surefire-plugin.version>3.5.2</maven-surefire-plugin.version>
   </properties>
@@ -43,6 +44,16 @@
       <groupId>com.fasterxml.jackson.core</groupId>
       <artifactId>jackson-databind</artifactId>
       <version>${jackson.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.github.javafaker</groupId>
+      <artifactId>javafaker</artifactId>
+      <version>1.0.2</version>
+    </dependency>
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <version>${lombok.version}</version>
     </dependency>
   </dependencies>
 

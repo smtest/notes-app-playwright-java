@@ -1,6 +1,7 @@
 package com.notes.api.users;
 
 import com.notes.api.ApiClient;
+import com.notes.testdata.User;
 import io.restassured.response.Response;
 
 import java.util.LinkedHashMap;
@@ -43,7 +44,7 @@ public class UsersApi {
     /**
      * Registers a unique user and returns credentials for UI/API follow-up tests.
      */
-    public RegisteredUser registerUniqueUser() {
+    public User registerUniqueUser() {
         String email = "user_" + UUID.randomUUID().toString().replace("-", "").substring(0, 12) + "@example.com";
         String password = "Password123!";
         String name = "Test User";
@@ -54,7 +55,11 @@ public class UsersApi {
                     "Failed to register user via API. status=" + response.statusCode()
                             + " body=" + response.asString());
         }
-        return new RegisteredUser(name, email, password);
+        return User.builder()
+                .name(name)
+                .password(password)
+                .email(email)
+                .build();
     }
 
     public record RegisteredUser(String name, String email, String password) {
