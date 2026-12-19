@@ -53,7 +53,11 @@ public final class FrameworkConfig {
     }
 
     public static String apiLogFile() {
-        return resolve("api.log.file", "API_LOG_FILE", "logs/api.log");
+        return resolve("api.log.file", "API_LOG_FILE", "logs/api-test.log");
+    }
+
+    public static String uiLogFile() {
+        return resolve("ui.log.file", "UI_LOG_FILE", "logs/ui-test.log");
     }
 
     public static boolean hasConfiguredLogin() {

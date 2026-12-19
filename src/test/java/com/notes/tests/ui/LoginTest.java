@@ -3,8 +3,10 @@ package com.notes.tests.ui;
 import com.notes.api.users.UsersApi;
 import com.notes.config.FrameworkConfig;
 import com.notes.core.UiTestBase;
-import com.notes.ui.pages.AdOverlayPage;
+import com.notes.testdata.User;
+import com.notes.ui.flows.UserFlowUi;
 import com.notes.ui.pages.HomePage;
+import com.notes.ui.pages.NotesPage;
 import com.notes.ui.pages.LoginPage;
 import org.testng.Assert;
 import org.testng.SkipException;
@@ -15,21 +17,18 @@ public class LoginTest extends UiTestBase {
 
     @Test
     public void loginSucceedsWithValidCredentials() {
-        UsersApi.RegisteredUser user = new UsersApi().registerUniqueUser();
+        User user = new UsersApi().registerUniqueUser();
+        new HomePage(page).openLogin();
+        UserFlowUi.login(page, user.getEmail(), user.getPassword());
 
-        LoginPage loginPage = new LoginPage(page).open();
-        loginPage.login(user.email(), user.password());
-
-        HomePage homePage = new HomePage(page).waitUntilLoaded();
-        Assert.assertTrue(homePage.isLoggedIn(), "Logout control should be visible after successful login");
+        Assert.assertTrue(new NotesPage(page).isLoggedIn(), "Logout control should be visible after successful login");
     }
 
     @Test
     public void wrongPasswordShowsError() {
-        LoginPage loginPage = new LoginPage(page).open();
-        loginPage.login("unknown.user@example.com", "wrongPassword!");
+        new HomePage(page).openLogin();
+        LoginPage loginPage = UserFlowUi.login(page, "unknown.user@example.com", "wrongPassword!");
 
-        loginPage.waitForErrorAlert();
         Assert.assertTrue(loginPage.hasErrorAlert(), "Error alert should appear for invalid credentials");
         Assert.assertTrue(loginPage.isLoginFormVisible(), "Login form should remain visible after failed login");
     }
@@ -41,10 +40,9 @@ public class LoginTest extends UiTestBase {
                     "Skipped: set login.email / login.password in config or via -Dlogin.email=... -Dlogin.password=...");
         }
 
-        LoginPage loginPage = new LoginPage(page).open();
-        loginPage.login(FrameworkConfig.loginEmail(), FrameworkConfig.loginPassword());
+        new HomePage(page).openLogin();
+        UserFlowUi.login(page, FrameworkConfig.loginEmail(), FrameworkConfig.loginPassword());
 
-        HomePage homePage = new HomePage(page).waitUntilLoaded();
-        Assert.assertTrue(homePage.isLoggedIn(), "Configured user should land on the home view");
+        Assert.assertTrue(new NotesPage(page).isLoggedIn(), "Configured user should land on the home view");
     }
 }

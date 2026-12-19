@@ -3,6 +3,7 @@ package com.notes.tests.api;
 import com.notes.api.users.UsersApi;
 import com.notes.config.FrameworkConfig;
 import com.notes.core.ApiTestBase;
+import com.notes.testdata.User;
 import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -21,9 +22,9 @@ public class UsersApiTest extends ApiTestBase {
     @Test
     public void userCanRegisterAndLogin() {
         UsersApi usersApi = new UsersApi();
-        UsersApi.RegisteredUser user = usersApi.registerUniqueUser();
+        User user = usersApi.registerUniqueUser();
 
-        Response loginResponse = usersApi.login(user.email(), user.password());
+        Response loginResponse = usersApi.login(user.getEmail(), user.getPassword());
         Assert.assertEquals(loginResponse.statusCode(), 200, "Login should return 200");
         String token = loginResponse.jsonPath().getString("data.token");
         Assert.assertNotNull(token, "Login response should include data.token");
